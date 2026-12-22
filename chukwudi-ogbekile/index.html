@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chukwudi Ogbekile | Mobile, Full-Stack and Data Engineer</title>
+<meta name="description" content="Chukwudi Samuel Ogbekile is a software engineer who builds React Native and Flutter apps, full-stack web products, and the data systems behind them.">
+<meta name="theme-color" content="#050A0E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chukwudi Ogbekile | Mobile, Full-Stack and Data Engineer">
+<meta property="og:description" content="React Native and Flutter apps, full-stack web products, and the data systems behind them.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050A0E'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='800' text-anchor='middle' fill='%2300C8FF'%3ECO%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Mono&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #050A0E; --surface: #0C1419; --surface2: #111C24; --border: #1A2D3A;
+  --accent: #00C8FF; --accent2: #00FF9D; --accent3: #FF8A5C;
+  --text: #E8F4F8; --muted: #9DB6C4; --dim: #7F9BAB;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { background: var(--bg); color: var(--text); font: 400 1rem/1.65 'DM Sans', system-ui, sans-serif; }
+a { color: inherit; }
+ul { list-style: none; }
+:focus-visible { outline: 2px solid var(--accent2); outline-offset: 3px; }
+h1, h2, h3, h4 { font-family: 'Syne', system-ui, sans-serif; line-height: 1.15; text-wrap: balance; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-inline: var(--gutter); }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 200; background: var(--accent); color: var(--bg); padding: .6rem 1rem; }
+
+/* Nav */
+header { position: sticky; top: 0; z-index: 100; background: rgba(5,10,14,.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+nav { display: flex; align-items: center; gap: 2rem; min-height: 4rem; }
+.logo { font: 700 1.1rem 'Syne', sans-serif; color: var(--accent); text-decoration: none; margin-right: auto; padding: .6rem 0; }
+.links { display: flex; gap: 1.75rem; }
+.links a { font-size: .92rem; color: var(--muted); text-decoration: none; padding: .7rem 0; display: block; }
+.links a:hover { color: var(--accent); }
+.menu-btn { display: none; background: none; border: 1px solid var(--border); color: var(--text); font: inherit; font-size: .92rem; min-height: 44px; padding: 0 1rem; cursor: pointer; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.5rem; font-weight: 700; font-size: .95rem; text-decoration: none; border: 1px solid var(--accent); }
+.btn.solid { background: var(--accent); color: var(--bg); }
+.btn.solid:hover { background: var(--text); border-color: var(--text); }
+.btn.line { border-color: #2C4A5C; color: var(--text); font-weight: 500; }
+.btn.line:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Hero */
+.hero { background-image: linear-gradient(rgba(0,200,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(0,200,255,.035) 1px, transparent 1px); background-size: 60px 60px; border-bottom: 1px solid var(--border); }
+.hero .wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: 4rem; align-items: center; padding-block: 4.5rem; }
+.who { font-size: 1.05rem; color: var(--accent); font-weight: 500; margin-bottom: 1.25rem; }
+h1 { font-weight: 700; font-size: clamp(2.1rem, 4.4vw, 3.6rem); line-height: 1.1; margin-bottom: 1.5rem; }
+.lede { color: var(--muted); font-size: 1.1rem; max-width: 54ch; margin-bottom: 2rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .9rem; }
+
+/* Phone */
+.phone { width: 100%; max-width: 342px; margin: 0 auto; background: #000; border: 1px solid #2C4A5C; border-radius: 44px; padding: 11px; box-shadow: 0 0 90px rgba(0,200,255,.13); }
+.screen { background: var(--surface); border-radius: 34px; overflow: hidden; height: 550px; display: flex; flex-direction: column; }
+.bar { width: 88px; height: 22px; background: #000; border-radius: 12px; margin: 10px auto 0; flex: none; }
+.pane { flex: 1; padding: 1.1rem 1.1rem .5rem; }
+.pane[hidden] { display: none; }
+.pane h2 { font-size: 1.5rem; font-weight: 700; }
+.pane > p { font-size: .88rem; color: var(--muted); margin: .25rem 0 .7rem; }
+.row { display: grid; grid-template-columns: 44px 1fr; gap: .85rem; align-items: center; min-height: 80px; border-top: 1px solid var(--border); text-decoration: none; }
+.row:hover strong { color: var(--accent); }
+.tile { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font: 800 1.15rem 'Syne', sans-serif; color: var(--bg); background: var(--c, var(--accent)); }
+.row strong { display: block; font-weight: 700; font-size: .98rem; line-height: 1.3; }
+.row small { display: block; font-size: .82rem; color: var(--muted); line-height: 1.35; }
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--border); background: var(--surface2); flex: none; padding-bottom: 12px; }
+.tabs button { background: none; border: 0; color: var(--muted); font: 500 .8rem 'DM Sans', sans-serif; min-height: 62px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+.tabs button:focus-visible { outline-offset: -4px; }
+.tabs svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.tabs [aria-selected=true] { color: var(--accent); font-weight: 700; }
+
+/* Sections */
+section { padding-block: clamp(4rem, 8vw, 6.5rem); border-bottom: 1px solid var(--border); }
+section.alt { background: var(--surface); }
+h2.title { font-weight: 700; font-size: clamp(1.9rem, 3.4vw, 2.8rem); margin-bottom: .8rem; }
+.intro { color: var(--muted); max-width: 62ch; margin-bottom: 2.75rem; font-size: 1.05rem; }
+
+/* Shipped work */
+.lead-app { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem 4rem; padding: clamp(1.5rem, 4vw, 3rem); background: var(--surface2); border: 1px solid #24404F; margin-bottom: 1px; }
+.lead-app h3 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 700; margin-bottom: .75rem; }
+.facts { display: grid; align-content: center; }
+.facts li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; align-items: baseline; padding: .8rem 0; border-top: 1px solid var(--border); color: var(--muted); font-size: .97rem; }
+.facts li:first-child { border-top: 0; }
+.facts b { font: 700 1.5rem 'Syne', sans-serif; color: var(--accent); }
+.apps { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); }
+.app { background: var(--bg); padding: clamp(1.5rem, 3vw, 2.25rem); display: flex; flex-direction: column; }
+.app h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: .5rem; }
+.role { color: var(--accent2); font-size: .92rem; margin-bottom: .7rem; }
+.app p.d, .lead-app p.d { color: var(--muted); margin-bottom: 1.1rem; }
+.stack { font: 400 .8rem/1.6 'Space Mono', monospace; color: var(--dim); margin-bottom: .8rem; }
+.stores { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: auto; }
+.stores a, .tl { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 500; text-underline-offset: 4px; }
+.stores a:hover, .tl:hover { color: var(--text); }
+
+/* About */
+.about { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem clamp(2rem, 6vw, 5rem); align-items: start; }
+.about p { color: var(--muted); max-width: 64ch; margin-bottom: 1rem; font-size: 1.05rem; }
+.about p b { color: var(--text); font-weight: 500; }
+
+/* Experience */
+.group { display: grid; grid-template-columns: 250px 1fr; gap: 1.5rem clamp(2rem, 5vw, 4rem); padding-top: 2.5rem; }
+.group + .group { margin-top: 3rem; border-top: 1px solid var(--border); }
+.group > div:first-child h3 { font-size: 1.55rem; color: var(--accent); margin-bottom: .6rem; }
+.group > div:first-child p { color: var(--muted); font-size: .95rem; }
+.sticky { position: sticky; top: 6rem; align-self: start; }
+details { border-bottom: 1px solid var(--border); }
+summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto 1rem; gap: .2rem 1.25rem; align-items: baseline; padding: 1.1rem 0; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: '+'; color: var(--accent); font-size: 1.3rem; line-height: 1; text-align: right; }
+details[open] summary::after { content: '\2212'; }
+summary:hover h4 { color: var(--accent); }
+summary h4 { font: 700 1.08rem/1.35 'DM Sans', sans-serif; }
+summary h4 span { display: block; font-weight: 400; color: var(--muted); font-size: .97rem; }
+.when { font-size: .9rem; color: var(--dim); white-space: nowrap; }
+details ul { padding: 0 2rem 1.4rem 0; max-width: 72ch; }
+details li { position: relative; padding-left: 1.2rem; color: var(--muted); margin-bottom: .5rem; }
+details li::before { content: ''; position: absolute; left: 0; top: .68em; width: 6px; height: 6px; background: var(--accent); }
+
+/* Skills */
+.skills > div { display: grid; grid-template-columns: 250px 1fr; gap: .4rem clamp(2rem, 5vw, 4rem); padding: 1.3rem 0; border-top: 1px solid var(--border); }
+.skills dt { font: 700 1.05rem 'Syne', sans-serif; }
+.skills dd { color: var(--muted); max-width: 75ch; }
+.skills .first dt { color: var(--accent); }
+.skills .first dd { color: var(--text); }
+
+/* Freelance */
+.record { display: flex; flex-wrap: wrap; gap: 1rem 3.5rem; margin-bottom: 2.5rem; }
+.record div { color: var(--muted); font-size: .95rem; }
+.record b { display: block; font: 700 2.1rem/1.2 'Syne', sans-serif; color: var(--accent2); }
+.quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-bottom: 2rem; }
+.quotes blockquote { color: var(--text); border-top: 2px solid var(--accent2); padding-top: 1.1rem; }
+.quotes cite { display: block; margin-top: .9rem; font-style: normal; font-size: .88rem; color: var(--dim); }
+
+/* Education */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(2rem, 6vw, 5rem); }
+.edu h3 { font-size: 1.3rem; margin-bottom: 1.2rem; }
+.edu li { padding: 1rem 0; border-top: 1px solid var(--border); color: var(--muted); }
+.edu li b { display: block; color: var(--text); font-weight: 700; }
+
+/* Contact */
+.contact h2 { font-weight: 700; font-size: clamp(2.1rem, 5vw, 3.8rem); margin-bottom: 1.1rem; }
+.mail { display: inline-block; font: 600 clamp(1.05rem, 3.2vw, 1.7rem) 'Syne', sans-serif; color: var(--accent); margin: .3rem 0 1.8rem; text-underline-offset: 6px; overflow-wrap: anywhere; }
+footer { padding: 2rem 0; color: var(--dim); font-size: .9rem; }
+
+@media (max-width: 960px) {
+  .menu-btn { display: block; }
+  .links { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; gap: 0; background: var(--surface); border-bottom: 1px solid var(--border); padding: .5rem var(--gutter) 1rem; }
+  .links.open { display: flex; }
+  .links a { font-size: 1.05rem; padding: .8rem 0; color: var(--text); }
+  .hero .wrap { grid-template-columns: 1fr; gap: 3rem; padding-block: 3rem 3.5rem; }
+  .lead-app, .group, .about, .pair { grid-template-columns: 1fr; }
+  .sticky { position: static; }
+  .quotes { grid-template-columns: 1fr; }
+  .skills > div { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .apps { grid-template-columns: 1fr; }
+  summary { grid-template-columns: 1fr 1rem; }
+  .when { grid-row: 2; grid-column: 1; }
+  summary::after { grid-row: 1; grid-column: 2; }
+  details ul { padding-right: 0; }
+  .facts li { grid-template-columns: 5.5rem 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="logo" href="#main">Chukwudi Ogbekile</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="links">Menu</button>
+    <div class="links" id="links">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#data">Data projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <p class="who">Chukwudi Samuel Ogbekile, software engineer</p>
+      <h1>I build mobile apps, and the web and data systems behind them.</h1>
+      <p class="lede">I've been leading mobile projects since 2017, first in native Android and now in React Native and Flutter. Along the way I've led full-stack product teams and run a data engineering team of five.</p>
+      <div class="actions">
+        <a class="btn solid" href="#work">See my work</a>
+        <a class="btn line" href="#contact">Contact me</a>
+      </div>
+    </div>
+
+    <div class="phone">
+      <div class="screen">
+        <div class="bar"></div>
+        <div class="pane" id="p-mobile" role="tabpanel" aria-labelledby="t-mobile">
+          <h2>Mobile</h2><p>Where I do most of my work</p>
+          <a class="row" href="#bumpa"><span class="tile" aria-hidden="true">B</span><span><strong>Bumpa</strong><small>Store management for Nigerian businesses</small></span></a>
+          <a class="row" href="#stabyl"><span class="tile" style="--c:#00FF9D" aria-hidden="true">S</span><span><strong>Stabyl Pro</strong><small>FX and liquidity for institutions</small></span></a>
+          <a class="row" href="#ebanqo"><span class="tile" style="--c:#FF8A5C" aria-hidden="true">e</span><span><strong>eBanqo for Business</strong><small>Customer chat across channels</small></span></a>
+          <a class="row" href="#gifti"><span class="tile" style="--c:#C9A6FF" aria-hidden="true">G</span><span><strong>Gifti</strong><small>Celebrations, wishlists and gifting</small></span></a>
+        </div>
+        <div class="pane" id="p-web" role="tabpanel" aria-labelledby="t-web" hidden>
+          <h2>Full-stack</h2><p>Web products and the teams that ship them</p>
+          <a class="row" href="#virga"><span class="tile" aria-hidden="true">V</span><span><strong>VirgaWeather</strong><small>Weather risk web app in Next.js</small></span></a>
+          <a class="row" href="#fullstack"><span class="tile" style="--c:#00FF9D" aria-hidden="true">F</span><span><strong>Freight Clarity</strong><small>CTO, freight sales intelligence</small></span></a>
+          <a class="row" href="#fullstack"><span class="tile" style="--c:#FF8A5C" aria-hidden="true">C</span><span><strong>CHSG Technologies</strong><small>Product engineering lead</small></span></a>
+          <a class="row" href="#fullstack"><span class="tile" style="--c:#C9A6FF" aria-hidden="true">T</span><span><strong>Torch.AI</strong><small>Next.js, through Toptal</small></span></a>
+        </div>
+        <div class="pane" id="p-data" role="tabpanel" aria-labelledby="t-data" hidden>
+          <h2>Data and AI</h2><p>Pipelines, warehouses and model evaluation</p>
+          <a class="row" href="#data-ai"><span class="tile" aria-hidden="true">B</span><span><strong>BuyPower</strong><small>Led a team of five data engineers</small></span></a>
+          <a class="row" href="#data-ai"><span class="tile" style="--c:#00FF9D" aria-hidden="true">T</span><span><strong>Toptal</strong><small>Coding benchmarks for AI models</small></span></a>
+          <a class="row" href="#data"><span class="tile" style="--c:#FF8A5C" aria-hidden="true">S</span><span><strong>Siturna</strong><small>60+ Amazon reports into BigQuery</small></span></a>
+          <a class="row" href="#freelance"><span class="tile" style="--c:#C9A6FF" aria-hidden="true">U</span><span><strong>Upwork</strong><small>Top Rated Plus freelancer</small></span></a>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Areas of work">
+          <button role="tab" id="t-mobile" aria-controls="p-mobile" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>Mobile</button>
+          <button role="tab" id="t-web" aria-controls="p-web" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>Full-stack</button>
+          <button role="tab" id="t-data" aria-controls="p-data" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Data</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <h2 class="title">Apps you can open today</h2>
+    <p class="intro">Products I've built or improved that are live in the app stores or on the web.</p>
+
+    <article class="lead-app" id="bumpa">
+      <div>
+        <h3>Bumpa</h3>
+        <p class="role">Engineering Manager and Mobile Engineering Lead, 2020 to 2023</p>
+        <p class="d">An app that Nigerian business owners use to manage inventory, orders, invoices and an online store. I built the Android and iOS apps from scratch and led the mobile team.</p>
+        <p class="stack">React Native, Flutter, TypeScript</p>
+        <div class="stores">
+          <a href="https://apps.apple.com/ng/app/bumpa-manage-orders-easily/id1497638594" target="_blank" rel="noopener">App Store</a>
+          <a href="https://play.google.com/store/apps/details?id=com.salescabal.app" target="_blank" rel="noopener">Google Play</a>
+        </div>
+      </div>
+      <ul class="facts">
+        <li><b>US$4M</b>seed round the apps supported</li>
+        <li><b>100k+</b>downloads on Google Play</li>
+        <li><b>30%</b>growth in user adoption</li>
+        <li><b>40%</b>more customer engagement after I added Meta social commerce</li>
+      </ul>
+    </article>
+
+    <div class="apps">
+      <article class="app" id="stabyl">
+        <h3>Stabyl Pro</h3>
+        <p class="role">Senior Software Engineer, 2026 to present</p>
+        <p class="d">Web and mobile apps for institutional FX liquidity and settlement. I work on performance, shared components and secure access, and cut screen load times by up to 40%.</p>
+        <p class="stack">React Native, React, TypeScript</p>
+        <div class="stores"><a href="https://stabyl.com" target="_blank" rel="noopener">stabyl.com</a></div>
+      </article>
+      <article class="app" id="ebanqo">
+        <h3>eBanqo for Business</h3>
+        <p class="role">Mobile Engineering Consultant, 2024</p>
+        <p class="d">Lets support teams answer customers from web chat, WhatsApp, Messenger and more in one app. I audited both codebases, cut crashes by 40% and built features that raised engagement by 25%.</p>
+        <p class="stack">React Native, TypeScript</p>
+        <div class="stores">
+          <a href="https://apps.apple.com/us/app/ebanqo-for-business/id1559207547" target="_blank" rel="noopener">App Store</a>
+          <a href="https://play.google.com/store/apps/details?id=com.ebanqocustomerserviceapp" target="_blank" rel="noopener">Google Play</a>
+        </div>
+      </article>
+      <article class="app" id="gifti">
+        <h3>Gifti</h3>
+        <p class="role">Mobile Engineering Consultant, 2024</p>
+        <p class="d">A social app for sharing celebrations, building wishlists and sending gifts. I reworked the codebase, which made the app 35% faster and lifted daily active users by 20%.</p>
+        <p class="stack">React Native, TypeScript</p>
+        <div class="stores">
+          <a href="https://apps.apple.com/il/app/gifti-app/id6447131857" target="_blank" rel="noopener">App Store</a>
+          <a href="https://play.google.com/store/apps/details?id=com.gifti.android" target="_blank" rel="noopener">Google Play</a>
+        </div>
+      </article>
+      <article class="app" id="virga">
+        <h3>VirgaWeather</h3>
+        <p class="role">Web app</p>
+        <p class="d">Helps organizations spot weather risk at their sites early enough to plan around it, from daily forecasts to the odds for the months ahead.</p>
+        <p class="stack">React, Next.js, TypeScript</p>
+        <div class="stores"><a href="https://virgaweather.com" target="_blank" rel="noopener">virgaweather.com</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="about">
+  <div class="wrap about">
+    <div>
+      <h2 class="title">About me</h2>
+      <p>I'm a software engineer and technical writer. <b>Mobile is my first specialty</b>: I started as a lead Android developer, then moved to React Native and Flutter, and I've taken apps from an empty repository to both stores.</p>
+      <p><b>Full-stack work</b> came with leading products. As a CTO and product engineering lead, I've owned architecture, cloud infrastructure and delivery for freight, fintech and e-commerce products.</p>
+      <p><b>Data engineering</b> is my third strength. I've built the pipelines and warehouses that companies report from, and since 2023 I've also trained and evaluated AI models.</p>
+      <p>I freelance through Toptal, which accepts the top 3% of applicants, and I've mentored more than 50 junior developers.</p>
+    </div>
+    <div class="edu"><h3>Education</h3><ul>
+        <li><b>MSc, Financial Engineering</b>WorldQuant University, 2020 to 2022. Graduated with 95/100. Final project on the impact of COVID-19 on local markets, using GARCH and Markov-switching models.</li>
+        <li><b>BSc, Electrical and Electronics Engineering</b>University of Lagos, 2015 to 2020. First class, 4.66/5.0. MTN Foundation Scholarship (2018) and First Class Endowment Award (2016 to 2019).</li>
+        <li><b>Best Graduating Student, Computer Engineering</b>Yaba College of Technology, 2015.</li>
+      </ul></div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2 class="title">Experience</h2>
+    <p class="intro">Grouped by the kind of work. Select a role to open or close its details.</p>
+
+    <div class="group" id="mobile">
+      <div class="sticky"><h3>Mobile</h3><p>React Native, Flutter and native Android</p></div>
+      <div>
+        <details open><summary><h4>Senior Software Engineer (React and React Native)<span>Stabyl</span></h4><span class="when">Jan 2026 to present</span></summary>
+          <ul><li>Build cross-platform web and mobile apps for institutional liquidity and FX infrastructure.</li><li>Cut screen load times by up to 40% through better rendering, caching and state management.</li><li>Design frontend systems for instant settlement, with UI components shared between React and React Native.</li><li>Implement secure authentication, role-based access control, automated testing, CI/CD and monitoring.</li></ul></details>
+        <details open><summary><h4>Engineering Manager and Mobile Engineering Lead<span>Salescabal (Bumpa)</span></h4><span class="when">Jul 2020 to Mar 2023</span></summary>
+          <ul><li>Built the Android and iOS apps from scratch in React Native and Flutter, supporting 30% growth in user adoption and a US$4M seed round.</li><li>Led the mobile engineering team and improved development efficiency by 25%.</li><li>Added Meta social commerce, which raised customer engagement by 40%.</li><li>Led an app overhaul that reduced wait times and contributed to a 15% increase in sales transactions on the platform.</li><li>Partnered with the Ogun State Government to launch AdireOgun.com.</li></ul></details>
+        <details><summary><h4>Mobile Engineering Consultant<span>eBanqo Inc., remote</span></h4><span class="when">Feb to May 2024</span></summary>
+          <ul><li>Audited the Android and iOS codebases and made improvements that reduced crashes by 40%.</li><li>Built React Native features that raised user engagement by 25%.</li><li>Streamlined maintenance, cutting future development time by 30%, and reduced processing delays.</li></ul></details>
+        <details><summary><h4>Mobile Engineering Consultant<span>Gifti, remote</span></h4><span class="when">Jan to May 2024</span></summary>
+          <ul><li>Reworked the React Native codebase, improving speed by 35% and daily active users by 20%.</li><li>Delivered UI improvements from Figma designs that raised retention by 15%.</li><li>Added skeleton loaders and empty states that reduced drop-off by 10%, and fixed bugs that reduced crashes by 25%.</li></ul></details>
+        <details><summary><h4>Lead Android Developer<span>Veboe</span></h4><span class="when">Sep 2018 to Jul 2020</span></summary>
+          <ul><li>Built and maintained a private messaging app and designed its messaging system.</li><li>Increased user engagement by 40% and grew the user base by 20%.</li></ul></details>
+        <details><summary><h4>Lead Android Developer<span>Stargrade Group Nigeria</span></h4><span class="when">Sep 2017 to Jul 2020</span></summary>
+          <ul><li>Led development of Android enterprise apps, improving project completion efficiency by 35%.</li><li>Led cross-functional delivery teams, improving project success rates by 20%.</li></ul></details>
+      </div>
+    </div>
+
+    <div class="group" id="fullstack">
+      <div class="sticky"><h3>Full-stack and leadership</h3><p>Web products, architecture and engineering teams</p></div>
+      <div>
+        <details open><summary><h4>CTO and Engineering Lead<span>Freight Clarity</span></h4><span class="when">Apr 2025 to Jan 2026</span></summary>
+          <ul><li>Owned technical vision and architecture for a freight sales intelligence platform.</li><li>Designed mapping features that combine geospatial search, facility data and advanced filtering.</li><li>Directed the build of a secure decision-maker contact database and set up engineering standards, CI/CD and cloud infrastructure.</li></ul></details>
+        <details open><summary><h4>Product Engineering Lead<span>CHSG Technologies</span></h4><span class="when">Apr 2025 to Jan 2026</span></summary>
+          <ul><li>Led cross-functional teams delivering custom software, cloud platforms and mobile apps for logistics, fintech and e-commerce.</li><li>Directed products from idea to deployment, with architecture decisions focused on scalability, security and maintainability.</li><li>Introduced CI/CD and automated testing, and mentored engineers and designers.</li></ul></details>
+        <details><summary><h4>Web Developer<span>Torch.AI, Toptal contract</span></h4><span class="when">Dec 2024 to Feb 2025</span></summary>
+          <ul><li>Delivered features in an existing codebase with a 100% turnaround rate.</li><li>Improved mobile responsiveness, contributing to a 30% increase in user engagement.</li><li>Reviewed and optimized a Next.js application and introduced performance monitoring.</li></ul></details>
+        <details><summary><h4>Engineering Contributor<span>Wonderverse, remote</span></h4><span class="when">Jul 2022 to Oct 2024</span></summary>
+          <ul><li>Developed Web3 applications in React and Solidity and integrated blockchain features into existing systems.</li><li>Contributed to DeFi tools, focusing on transaction security and platform reliability.</li></ul></details>
+        <details><summary><h4>Co-Founder and CTO<span>myProDG</span></h4><span class="when">Jun 2018 to Jul 2020</span></summary>
+          <ul><li>Created training and curriculum for software engineering tutors, improving tutoring quality and satisfaction by 25%.</li><li>Led development of a tutor feedback form and student profile page.</li></ul></details>
+        <details><summary><h4>Software Engineer and Mentor<span>Sparkplug</span></h4><span class="when">Feb 2017 to present</span></summary>
+          <ul><li>Mentored more than 50 junior developers on clean coding, improving their delivery speed by 30%.</li><li>Built the FariHara Customer Acquisition Event Form to speed up client decisions.</li></ul></details>
+      </div>
+    </div>
+
+    <div class="group" id="data-ai">
+      <div class="sticky"><h3>Data and AI</h3><p>Pipelines, warehouses, analytics and model evaluation</p></div>
+      <div>
+        <details open><summary><h4>Software Engineer, AI Trainer<span>Toptal, remote</span></h4><span class="when">May 2026 to present</span></summary>
+          <ul><li>Design and review coding benchmarks that evaluate frontier language models on practical software engineering problems.</li><li>Create tasks from open-source codebases that cover code understanding, debugging and implementation.</li><li>Write agent scenarios, reference solutions, verifiers, unit tests and grading rubrics.</li><li>Assess model and agent performance and document reasoning and tool-use failures.</li></ul></details>
+        <details open><summary><h4>AI Scientist and Trainer<span>Turing, contract, remote</span></h4><span class="when">Sep 2023 to present</span></summary>
+          <ul><li>Train and improve AI models by curating LLM and RLHF data.</li><li>Worked on function calling for GPT models, and on SWE Benchmark tasks that test how well models resolve GitHub issues.</li><li>Evaluate AI-generated code in several programming languages to improve response quality.</li><li>Measure model performance with precision, recall and F1 score, and make targeted improvements from the results.</li></ul></details>
+        <details open><summary><h4>Lead Data Engineer<span>BuyPower, Abuja</span></h4><span class="when">Sep 2021 to Mar 2024</span></summary>
+          <ul><li>Designed batch and streaming pipelines from MongoDB, Firebase and MySQL into BigQuery.</li><li>Led five data engineers and improved the data architecture, reducing operational costs by 60%.</li><li>Optimized schemas and queries, reducing execution time by 70%.</li><li>Built reports that saved 15 hours of manual work a week, and observability pipelines that cut time to insight from days to seconds.</li></ul></details>
+        <details><summary><h4>Data Analytics Engineer (Top Rated Plus)<span>Upwork, remote</span></h4><span class="when">Sep 2021 to present</span></summary>
+          <ul><li>Deliver analytics and data engineering for international clients with Python, dbt, BigQuery and Metabase.</li><li>Reduced a client's Google Cloud Composer pipeline costs by over 85%.</li><li>Built ETL pipelines for datasets of about 80 GB and an XGBoost model on AWS SageMaker.</li></ul></details>
+        <details><summary><h4>Data Scientist<span>Turing, remote</span></h4><span class="when">Jun to Aug 2022</span></summary>
+          <ul><li>Developed data migration pipelines with Apache Airflow, GCP and BigQuery.</li><li>Worked with cross-functional teams on data quality and tested machine learning models.</li></ul></details>
+        <details><summary><h4>Python Tutor and Mentor<span>Kodland UK, part-time, remote</span></h4><span class="when">Aug 2021 to Feb 2022</span></summary>
+          <ul><li>Taught Python and Scratch to learners aged 8 to 17.</li><li>Mentored projects including chatbots, games, and Discord and Telegram bots.</li></ul></details>
+        <details><summary><h4>Data Analyst<span>Smarterise, Lagos</span></h4><span class="when">Apr 2020 to Aug 2021</span></summary>
+          <ul><li>Presented energy and power quality insights that helped clients save more than 30% of annual operating budgets.</li><li>Built KPI sales reporting for a multinational client, supporting 40% annual sales revenue growth.</li><li>Applied machine learning to predict energy load profiles.</li></ul></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="data">
+  <div class="wrap">
+    <h2 class="title">Data projects</h2>
+    <p class="intro">Pipelines and models, most with code you can read.</p>
+    <div class="apps">
+      <article class="app"><h3>Siturna backfill tool</h3><p class="role">Private client project</p><p class="d">Moves more than 60 Amazon Seller reports into BigQuery, with a small web interface for loading past data. It replaced the client's manual data loads.</p><p class="stack">Python, FastAPI, Streamlit, BigQuery, GCP</p></article>
+      <article class="app"><h3>Freight rate prediction</h3><p class="role">Machine learning</p><p class="d">Predicts posted rates for 12,000 freight loads from 48,000 past ones, using gradient boosting tested on later months than it was trained on.</p><p class="stack">Python</p><div class="stores"><a href="https://github.com/ogbeks/spotter-freight-rate-prediction" target="_blank" rel="noopener">Code on GitHub</a></div></article>
+      <article class="app"><h3>S3 to PostgreSQL pipeline</h3><p class="role">Data engineering assessment</p><p class="d">Pulls raw orders, reviews and shipments from S3, stages them in PostgreSQL and exports the analytics results back to S3.</p><p class="stack">Python, PostgreSQL, AWS S3</p><div class="stores"><a href="https://github.com/ogbeks/ETL-pipeline" target="_blank" rel="noopener">Code on GitHub</a></div></article>
+      <article class="app"><h3>GridDB and Kafka streaming</h3><p class="role">Streaming</p><p class="d">A Kafka producer and consumer that stream data into GridDB, set up to run with Docker Compose.</p><p class="stack">Python, Apache Kafka, GridDB, Docker</p><div class="stores"><a href="https://github.com/ogbeks/griddb-kafka-stream" target="_blank" rel="noopener">Code on GitHub</a></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2 class="title">Skills</h2>
+    <dl class="skills">
+      <div class="first"><dt>Mobile</dt><dd>React Native, Flutter, Dart, Android (Java, Kotlin), iOS (Swift), FlutterFlow, Firebase</dd></div>
+      <div><dt>Web frontend</dt><dd>JavaScript, TypeScript, React, Next.js, Redux, Vue, Angular, HTML, CSS, Tailwind CSS, Bootstrap</dd></div>
+      <div><dt>Backend</dt><dd>Node.js, Express.js, REST APIs, GraphQL, .NET Core and ASP.NET, Go, Rust, Ruby, PHP, C++, C#, Java</dd></div>
+      <div><dt>Data engineering</dt><dd>Apache Airflow, Google Cloud Composer, dbt, Fivetran, Airbyte, Apache Spark, Kafka, AWS Glue, BigQuery, Snowflake, Amazon Redshift</dd></div>
+      <div><dt>Databases</dt><dd>PostgreSQL, MySQL, MongoDB, SQL Server, SQLite, Supabase, Elasticsearch, Redis</dd></div>
+      <div><dt>AI and analytics</dt><dd>Python, R, Pandas, NumPy, scikit-learn, Keras, XGBoost, LLM evaluation, RLHF, function calling, Power BI, Tableau, Looker Studio, Metabase, Mode, R Shiny</dd></div>
+      <div><dt>Cloud and DevOps</dt><dd>AWS, GCP, Docker, Kubernetes, Terraform, Jenkins, GitHub Actions, GitLab, Linux</dd></div>
+      <div><dt>Leadership</dt><dd>Engineering management, system design, technical mentoring, incident response, Agile delivery, stakeholder management</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="alt" id="freelance">
+  <div class="wrap">
+    <h2 class="title">Freelance record on Upwork</h2>
+    <p class="intro">Data engineering, analytics and machine learning for clients in several industries, as a Top Rated Plus freelancer.</p>
+    <div class="record"><div><b>100%</b>job success</div><div><b>18</b>jobs</div><div><b>830+</b>hours</div></div>
+    <div class="quotes">
+      <blockquote>"Samuel is a fantastic developer. He always works professionally and is very solution-oriented. I highly recommend him and will definitely work with him again."<cite>Automated analytics pipeline, Jan 2026</cite></blockquote>
+      <blockquote>"Samuel showcased skill and diligence while working on our DBT project with BigQuery. His hard work greatly contributed to the project's success. Recommended, and I would hire again."<cite>BigQuery and dbt analytics, Sep 2023</cite></blockquote>
+      <blockquote>"Mr. Samuel Ogbekile is very meticulous in his work. He delivered more than what we asked for!"<cite>Crypto trading script, Jan 2022</cite></blockquote>
+    </div>
+    <a class="tl" href="https://www.upwork.com/freelancers/~0120d38bac5974a240" target="_blank" rel="noopener">See my Upwork profile</a>
+  </div>
+</section>
+
+<section id="community">
+  <div class="wrap">
+    <h2 class="title" style="margin-bottom:2rem">Community</h2>
+    <div class="edu">
+      <ul class="pair">
+        <li><b>SDGs Advocate, NYSC</b>2020 to 2021. Taught and mentored students on the 17 Sustainable Development Goals.</li>
+        <li><b>Tutor and Mentor, University of Lagos</b>2017 to 2019. Ran tutorials on difficult courses and mentored new students.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="contact alt" id="contact">
+  <div class="wrap">
+    <h2>Have an app to build?</h2>
+    <p class="intro" style="margin-bottom:1.2rem">I'm open to remote mobile, full-stack and data engineering roles, and to freelance projects.</p>
+    <a class="mail" href="mailto:ogbekilechukwudi@gmail.com">ogbekilechukwudi@gmail.com</a>
+    <div class="actions">
+      <a class="btn line" href="https://www.linkedin.com/in/chukwudi-ogbekile/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn line" href="https://github.com/ogbeks" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn line" href="https://www.upwork.com/freelancers/~0120d38bac5974a240" target="_blank" rel="noopener">Upwork</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© 2026 Chukwudi Ogbekile</div></footer>
+
+<script>
+  const menu = document.querySelector('.menu-btn'), links = document.getElementById('links');
+  const setMenu = open => { links.classList.toggle('open', open); menu.setAttribute('aria-expanded', open); menu.textContent = open ? 'Close' : 'Menu'; };
+  menu.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+  links.addEventListener('click', e => { if (e.target.matches('a')) setMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && links.classList.contains('open')) { setMenu(false); menu.focus(); } });
+
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  const pick = t => tabs.forEach(b => {
+    const on = b === t;
+    b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
+    document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+  });
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pick(t));
+    t.addEventListener('keydown', e => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!step) return;
+      const next = tabs[(i + step + tabs.length) % tabs.length];
+      pick(next); next.focus();
+    });
+  });
+</script>
+</body>
+</html>
